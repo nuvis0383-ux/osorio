@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Para ti, Eluney</title>
+
+<style>
+:root{
+  --text: rgba(255,255,255,.96);
+  --muted: rgba(255,255,255,.78);
+  --glass: rgba(14,14,22,.62);
+  --line: rgba(255,255,255,.14);
+  --accent: #ff6b9a;
+  --accent2:#ffd1dc;
+  --shadow: 0 22px 80px rgba(0,0,0,.58);
+  --radius: 22px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  min-height:100vh;
+  background:
+    radial-gradient(900px 600px at 20% 15%, rgba(255,107,154,.22), transparent 60%),
+    radial-gradient(900px 600px at 80% 25%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.82)),
+    url("fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x:hidden;
+}
+
+/* Destellos suaves */
+.sparkles{
+  position:fixed; inset:0;
+  pointer-events:none;
+  opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1px 1px at 70% 22%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1px 1px at 35% 68%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(2px 2px at 88% 75%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.45), transparent 60%);
+  filter: blur(.2px);
+  animation: float 9s ease-in-out infinite;
+}
+@keyframes float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+.wrap{
+  max-width: 920px;
+  margin:auto;
+  padding: 70px 18px 80px;
+  position:relative;
+  z-index:2;
+}
+
+.badge{
+  display:inline-flex; align-items:center; gap:10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-size: 13px;
+}
+.dot{
+  width:10px;height:10px;border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 18px rgba(255,107,154,.28);
+}
+
+h1{
+  margin: 14px 0 10px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: .2px;
+}
+h1 span{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.sub{
+  max-width: 780px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+  margin:0;
+}
+
+.card{
+  margin-top: 18px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.highlight{
+  margin: 0 0 18px 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+  color: rgba(255,255,255,.92);
+  line-height: 1.6;
+  font-weight: 650;
+}
+
+.message{
+  white-space: pre-wrap;
+  line-height: 1.95;
+  font-size: 16px;
+  color: rgba(255,255,255,.92);
+}
+
+.signature{
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.92);
+  font-weight: 750;
+}
+
+.btnrow{
+  margin-top: 22px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+button{
+  padding: 12px 18px;
+  border-radius: 16px;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08);
+  color: white;
+  cursor:pointer;
+  font-weight: 700;
+  transition: transform .12s ease, background .2s ease;
+}
+button:hover{ transform: translateY(-2px); background: rgba(255,255,255,.12); }
+button:active{ transform: translateY(0); }
+
+.primary{
+  border:none;
+  background: linear-gradient(135deg, var(--accent), #ff9ab6);
+  box-shadow: 0 18px 50px rgba(255,107,154,.16);
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+}
+input[type="range"]{ width: 140px; }
+
+footer{
+  margin-top: 34px;
+  text-align:center;
+  color: rgba(255,255,255,.62);
+  font-size: 13px;
+}
+
+/* Modal carta */
+.modal{
+  position:fixed; inset:0;
+  display:none;
+  align-items:center; justify-content:center;
+  padding: 18px;
+  background: rgba(0,0,0,.62);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+.modal.open{display:flex;}
+.modalbox{
+  width:min(760px, 100%);
+  background: rgba(15,15,22,.90);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius: 22px;
+  box-shadow: 0 26px 90px rgba(0,0,0,.65);
+  padding: 18px 16px 14px;
+}
+.x{
+  float:right;
+  border:none;
+  background: transparent;
+  font-size: 18px;
+  color: rgba(255,255,255,.9);
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.x:hover{background: rgba(255,255,255,.08);}
+
+/* Overlay para activar música (Opción B) */
+.tap{
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding: 18px;
+  z-index: 999;
+  pointer-events: none;
+}
+.tap .box{
+  pointer-events: auto;
+  background: rgba(0,0,0,.40);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 12px 14px;
+  color: rgba(255,255,255,.90);
+  font-weight: 700;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+.tap .badge2{
+  width:10px;height:10px;border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 18px rgba(255,107,154,.20);
+}
+.tap small{
+  display:block;
+  font-weight:600;
+  color: rgba(255,255,255,.70);
+  margin-top: 2px;
+}
+.tap.hidden{ display:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .sparkles{animation:none}
+  body{background-attachment: scroll;}
+}
+</style>
+</head>
+
+<body>
+<div class="sparkles"></div>
+
+<!-- Overlay para que ella toque y active la música -->
+<div class="tap" id="tap">
+  <div class="box" id="tapBtn" role="button" aria-label="Activar música">
+    <span class="badge2"></span>
+    <div>
+      Toca para activar música
+      <small>(después puedes pausar si quieres)</small>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="badge"><span class="dot"></span> Para Eluney, con intención</div>
+  <h1>Eluney, <span>esto es para ti</span></h1>
+  <p class="sub">
+    No te lo digo para presionarte. Te lo digo porque me nace.
+  </p>
+
+  <div class="card">
+    <div class="highlight">
+      “No te pido que me creas de una. Solo te pido que lo sientas con calma.”
+    </div>
+
+    <div class="message">
+Hay personas que llegan a la vida como una casualidad, pero con el tiempo se vuelven una certeza. Contigo me pasó algo que no estaba planeado, algo que no intenté forzar, pero que empezó a sentirse distinto. Y en esta etapa en la que estamos intentando ser algo más, he descubierto que lo que siento no es ligero ni pasajero… es profundo, sereno y, al mismo tiempo, intensamente vivo.
+
+A veces me detengo a pensar en cómo empezó todo. Tal vez fueron nuestras conversaciones sinceras, esas donde no hubo máscaras ni necesidad de aparentar. Tal vez fue la manera en que aprendimos a escucharnos, a respetarnos, a darnos espacio sin soltarnos. O quizá fue esa calma que aparece cuando hablo contigo, como si el mundo bajara el volumen y solo importara lo que compartimos en ese instante.
+
+Lo que estamos construyendo todavía no tiene nombre, pero tiene algo más valioso: intención. No es impulso ni ilusión momentánea. Es una decisión consciente de permitir que el cariño crezca con paciencia, de conocernos sin prisa, de abrir el corazón con cuidado. Y eso, para mí, significa mucho.
+
+He reflexionado sobre lo que implica “ser algo más”. No se trata solo de sentimientos bonitos, sino de responsabilidad afectiva, de compromiso emocional, de elegirnos incluso cuando el camino no sea perfectamente sencillo. Se trata de mirarnos con honestidad, aceptar nuestras luces y sombras, y aun así decidir quedarnos. Y cuando pienso en todo eso… no siento miedo. Siento esperanza.
+
+Contigo he entendido que lo que se parece al amor no siempre llega con fuegos artificiales. A veces llega en forma de paz. Llega en una conversación que reconforta, en un mensaje inesperado que alegra el día, en el deseo genuino de saber cómo estás. Llega en la admiración silenciosa cuando veo tu manera de pensar, de sentir, de enfrentar la vida.
+
+Me gustas por lo que eres cuando todo está bien, pero también por tu humanidad, por tu forma auténtica de ser. Me gusta la idea de crecer contigo y descubrir nuevas versiones de nosotros mientras avanzamos. Me emociona imaginar que lo que hoy es una posibilidad mañana pueda convertirse en una historia sólida, construida con respeto y cariño real.
+
+No quiero apresurar nada, pero tampoco quiero callar lo que siento. Eres especial para mí de una manera que no puedo ignorar. Me importas, Eluney. Me importan tus sueños, tu tranquilidad y tu felicidad. Y en medio de esta incertidumbre bonita, quiero que sepas que lo mío es sincero.
+
+Si decidimos seguir, quiero que sea desde la madurez, desde la transparencia, y desde el deseo mutuo de cuidarnos. Quiero que lo que nazca entre nosotros sea fuerte porque fue paciente, porque fue reflexivo, porque fue elegido con conciencia y no por impulso.
+
+No sé qué nombre tendrá lo nuestro en el futuro, pero sí sé que hoy ocupa un lugar muy especial en mí. Y si vamos a descubrir qué puede ser esto… quiero hacerlo contigo, con el corazón abierto y la intención de hacer las cosas bien.
+    </div>
+
+    <div class="signature">— Lionel</div>
+
+    <div class="btnrow">
+      <button class="primary" id="btnPlay">▶ Música</button>
+      <button id="btnPause">⏸ Pausar</button>
+      <button id="btnCopy">Copiar mensaje</button>
+      <button id="btnLetter">Abrir carta 💌</button>
+
+      <div class="controls" title="Volumen">
+        <span style="color:var(--muted);font-weight:700;">Vol</span>
+        <input id="vol" type="range" min="0" max="1" value="0.45" step="0.01" />
+      </div>
+    </div>
+  </div>
+
+  <footer><span id="today"></span></footer>
+</div>
+
+<!-- Modal carta -->
+<div class="modal" id="modal">
+  <div class="modalbox">
+    <button class="x" id="close">✕</button>
+    <h2 style="margin:6px 0 10px; font-size:18px;">Una última cosa</h2>
+    <p style="margin:0 0 10px; color: rgba(255,255,255,.82); line-height:1.75;">
+      No necesito que respondas con prisa. Solo quiero que lo leas con calma.
+      Si tú también estás en la misma, yo estoy aquí… sin juegos, sin medias tintas.
+    </p>
+    <p style="margin:0 0 10px; color: rgba(255,255,255,.82); line-height:1.75;">
+      Me gusta imaginar que un día vamos a mirar atrás y vamos a decir:
+      “valió la pena intentarlo bien”.
+    </p>
+    <p style="margin-top:12px; font-weight:800;">— Lionel</p>
+  </div>
+</div>
+
+<!-- AUDIO LOCAL (recomendado) -->
+<audio id="bgm" loop preload="auto" playsinline>
+  <source src="musica.mp3.m4a" type="audio/mp4">
+</audio>
+
+<script>
+  // Fecha
+  const today = new Date();
+  document.getElementById("today").textContent =
+    today.toLocaleDateString("es-CO",{year:"numeric", month:"long", day:"numeric"});
+
+  const bgm = document.getElementById("bgm");
+  const vol = document.getElementById("vol");
+  bgm.volume = Number(vol.value);
+
+  async function startMusic(){
+    try{
+      await bgm.play();
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  // Opción B: reproduce al primer toque/clic del usuario
+  const tap = document.getElementById("tap");
+  const tapBtn = document.getElementById("tapBtn");
+
+  async function unlock(){
+    const ok = await startMusic();
+    if(ok) tap.classList.add("hidden");
+  }
+
+  tapBtn.addEventListener("click", unlock);
+  // También si toca en cualquier parte (por si no le da al botón)
+  document.addEventListener("pointerdown", () => {
+    if(!tap.classList.contains("hidden")) unlock();
+  }, { once:false });
+
+  // Controles manuales
+  document.getElementById("btnPlay").addEventListener("click", async ()=>{
+    const ok = await startMusic();
+    if(ok) tap.classList.add("hidden");
+    else alert("Tu navegador bloqueó el audio. Toca la pantalla y vuelve a intentar.");
+  });
+
+  document.getElementById("btnPause").addEventListener("click", ()=> bgm.pause());
+  vol.addEventListener("input", ()=> bgm.volume = Number(vol.value));
+
+  // Copiar
+  document.getElementById("btnCopy").addEventListener("click", async ()=>{
+    const text = document.querySelector(".message").innerText + "\n\n— Lionel";
+    try{ await navigator.clipboard.writeText(text); alert("Mensaje copiado ✅"); }
+    catch(e){ alert("No se pudo copiar automático. Copia manualmente."); }
+  });
+
+  // Modal carta
+  const modal = document.getElementById("modal");
+  document.getElementById("btnLetter").addEventListener("click", ()=> modal.classList.add("open"));
+  document.getElementById("close").addEventListener("click", ()=> modal.classList.remove("open"));
+  modal.addEventListener("click", (e)=>{ if(e.target===modal) modal.classList.remove("open"); });
+</script>
+</body>
+</html>
